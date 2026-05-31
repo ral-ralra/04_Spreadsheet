@@ -1,0 +1,285 @@
+/* =========================================================
+   Vanilla SpreadSheet - style.css
+   초보자도 읽기 쉽도록 영역별로 주석을 달아두었습니다.
+   ========================================================= */
+
+/* 모든 요소의 기본 여백을 0으로 맞추고, 박스 크기 계산 방식을 통일합니다.
+   box-sizing: border-box 를 쓰면 padding/border가 width 안에 포함되어 레이아웃이 편해집니다. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 전체 페이지 기본 설정: 밝은 회색 배경 + 기본 폰트 */
+body {
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  background-color: #f0f2f5; /* 밝은 회색 배경 */
+  color: #333;
+  padding: 24px;
+}
+
+/* 앱 전체를 가운데 정렬하고 최대 너비를 제한합니다. */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------
+   제목줄: 왼쪽 앱 이름 + 오른쪽 끝 초기화/Export 버튼
+   --------------------------------------------------------- */
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 제목은 왼쪽, 버튼은 오른쪽 끝 */
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* 제목 입력칸: 평소에는 큰 제목 텍스트처럼 보이고, 클릭하면 편집 가능해집니다. */
+.sheet-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  border: 1px solid transparent; /* 평소에는 테두리가 안 보이게 */
+  border-radius: 8px;
+  padding: 6px 10px;
+  background-color: transparent;
+  font-family: inherit;
+  flex: 1 1 240px;     /* 남는 공간을 채우되, 화면이 좁으면 줄바꿈되도록 */
+  min-width: 200px;
+}
+
+/* 마우스를 올리면 편집 가능한 영역임을 살짝 알려줍니다. */
+.sheet-title:hover {
+  border-color: #d0d0d0;
+}
+
+/* 클릭(포커스)하면 흰색 배경 + 파란 테두리로 편집 중임을 표시 */
+.sheet-title:focus {
+  outline: none;
+  border-color: #1a73e8;
+  background-color: #ffffff;
+}
+
+/* 제목줄 오른쪽 버튼 모음 */
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------------------------------------------------------
+   툴바: 흰색 카드처럼 보이게 디자인
+   --------------------------------------------------------- */
+.toolbar {
+  background-color: #ffffff;       /* 흰색 카드 */
+  border-radius: 12px;             /* 둥근 모서리 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* 살짝 떠 보이는 그림자 */
+  padding: 14px 18px;
+  margin-bottom: 14px;
+
+  /* 내용물을 가로로 배치하고, 화면이 좁아지면 줄바꿈되도록 함 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 선택된 셀 좌표 배지: 문구 없이 좌표(예: F14)만 크게, 눈에 띄게 표시합니다. */
+.cell-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #5e35b1;             /* 보라색 포인트 컬러 */
+  background-color: #ede7f6;  /* 연한 보라 배경 */
+  border: 1px solid #d1c4e9;
+  border-radius: 8px;
+  margin-right: 6px;
+  user-select: none;
+}
+
+/* ---------------------------------------------------------
+   버튼 공통 스타일 + 종류별 색상 구분
+   --------------------------------------------------------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.05s ease;
+}
+
+/* 마우스를 올리면 살짝 투명해지고, 누르면 아주 살짝 눌리는 효과 */
+.btn:hover  { opacity: 0.9; }
+.btn:active { transform: translateY(1px); }
+
+/* 비활성화된 버튼(예: 더 이상 실행취소할 게 없을 때) */
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 추가 버튼: 파란색 계열 */
+.btn-add    { background-color: #1a73e8; }
+
+/* 삭제 버튼: 빨간색 계열 */
+.btn-delete { background-color: #e53935; }
+
+/* Export 버튼: 초록색 계열 */
+.btn-export { background-color: #2e7d32; }
+
+/* 초기화 버튼: 주황색 계열 (삭제와 구분) */
+.btn-reset  { background-color: #f57c00; }
+
+/* 실행취소/다시실행 등 보조 버튼: 회색 계열 */
+.btn-secondary { background-color: #5f6368; }
+
+/* 행/열/셀 같은 작은 버튼: 글자 폭에 맞게 작고 간결하게 */
+.btn-mini {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+/* 실행취소/다시실행 아이콘 버튼: 정사각형 느낌으로 작게 */
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------
+   추가 / 삭제 버튼 그룹 (드롭다운 대신 버튼을 바로 나열)
+   - 라벨(추가/삭제) 옆에 행/열/셀 버튼이 붙어 보이게 합니다.
+   - 화면이 좁아지면 그룹 단위로 줄바꿈됩니다.
+   --------------------------------------------------------- */
+.btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;            /* 버튼 사이 간격 */
+  flex-wrap: wrap;
+}
+
+/* "추가" / "삭제" 라벨 */
+.group-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #555;
+  margin-right: 2px;
+}
+
+/* ---------------------------------------------------------
+   그리드(표) 영역
+   --------------------------------------------------------- */
+
+/* 그리드를 감싸는 컨테이너: 화면이 작아지면 가로 스크롤이 생깁니다. */
+.grid-container {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 12px;
+  overflow-x: auto; /* 가로 스크롤 핵심 설정 */
+}
+
+/* 표 자체: 셀 테두리가 겹치지 않도록 border-collapse 사용 */
+.grid {
+  border-collapse: collapse;
+}
+
+/* 모든 셀(헤더 th, 일반 td)의 공통 테두리 - 엑셀처럼 보이게 */
+.grid th,
+.grid td {
+  border: 1px solid #d0d0d0;
+}
+
+/* 행/열 헤더(A,B,C / 1,2,3) 스타일 */
+.grid th {
+  background-color: #f5f5f5;
+  color: #555;
+  font-weight: 600;
+  text-align: center;
+  min-width: 44px;
+  height: 30px;
+  padding: 0 6px;
+  user-select: none; /* 헤더 글자가 드래그로 선택되지 않게 */
+}
+
+/* 좌상단 모서리(행 헤더와 열 헤더가 만나는 빈 칸) */
+.grid th.corner {
+  background-color: #e8eaed;
+}
+
+/* 행 헤더(왼쪽 1,2,3 칸)의 너비를 살짝 좁게 */
+.grid th.row-header {
+  width: 44px;
+}
+
+/* 헤더가 강조될 때(선택한 셀의 행/열) 연한 파란색 배경 */
+.grid th.highlight {
+  background-color: #d2e3fc; /* 연한 파랑 */
+  color: #174ea6;
+}
+
+/* 일반 데이터 셀 */
+.grid td {
+  padding: 0;
+}
+
+/* 셀 안에 들어가는 입력칸(input).
+   테두리/배경을 없애서 칸 전체가 하나의 셀처럼 보이게 만듭니다.
+   text-align: left 로 항상 왼쪽 정렬(글자 시작 부분부터 보이게)합니다. */
+.grid td input {
+  width: 110px;
+  height: 30px;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #222;
+  text-align: left;
+}
+
+/* 선택된 셀: 파란색 테두리로 강조 */
+.grid td.selected {
+  outline: 2px solid #1a73e8;  /* 파란색 테두리 */
+  outline-offset: -2px;         /* 테두리가 셀 안쪽에 그려지도록 */
+  background-color: #e8f0fe;    /* 아주 연한 파란 배경 */
+}
+
+/* 선택된 셀의 입력칸은 다른 셀 위에 겹쳐 보이도록 z-index를 올립니다.
+   (긴 내용이 옆 셀을 덮으며 전부 보이게 하기 위한 설정) */
+.grid td.selected input {
+  position: relative;
+  z-index: 5;
+  background-color: #e8f0fe;
+}
+
+/* ---------------------------------------------------------
+   새 행/열이 자동 생성될 때의 강조 효과 (0.3초 동안 연한 파란색이 부드럽게 사라짐)
+   - 너무 화려하지 않게, 연한 파랑에서 투명으로 한 번 옅어지는 정도만 줍니다.
+   --------------------------------------------------------- */
+@keyframes flashNew {
+  from { background-color: #cfe3ff; } /* 연한 파란색에서 시작 */
+  to   { background-color: transparent; } /* 원래대로(투명)로 사라짐 */
+}
+
+.grid td.flash-new,
+.grid th.flash-new {
+  animation: flashNew 0.3s ease-out;
+}
